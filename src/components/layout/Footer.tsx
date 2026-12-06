@@ -73,7 +73,7 @@ export default function Footer() {
             </p>
             <div className="flex flex-wrap items-center gap-2 text-xs text-brand-gold">
               <PhoneCall className="w-4 h-4 shrink-0" />
-              <span>خدمة الزبائن والطلبيات المخصصة: <a href="tel:0658232416" className="font-mono font-bold hover:underline" dir="ltr">0658 23 24 16</a></span>
+              <span>خدمة الزبائن والطلبيات المخصصة: <a href="tel:0658232416" className="inline-block font-mono font-bold hover:underline" dir="ltr">0658232416</a></span>
             </div>
           </div>
 

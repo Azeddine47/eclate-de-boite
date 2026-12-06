@@ -310,9 +310,10 @@ function HomeContent() {
             <div className="pt-2 flex flex-wrap items-center gap-4">
               <a
                 href="tel:0658232416"
-                className="px-6 py-3 rounded-full bg-brand-gold hover:bg-brand-gold-dark text-white font-bold text-xs shadow-md transition-all"
+                className="px-6 py-3 rounded-full bg-brand-gold hover:bg-brand-gold-dark text-white font-bold text-xs shadow-md transition-all inline-flex items-center gap-1.5"
               >
-                اتصل بفريق المبيعات التجارية (0658 23 24 16)
+                <span>اتصل بفريق المبيعات التجارية</span>
+                <span dir="ltr" className="inline-block font-mono">(0658232416)</span>
               </a>
               <span className="text-xs text-stone-400">
                 أو اطلب مباشرة عبر الموقع للاستفادة من تخفيضات الشرائح التلقائية
