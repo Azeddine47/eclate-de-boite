@@ -40,4 +40,6 @@ npm run dev
 4. اربط المستودع في **Vercel** وأضف متغيرات البيئة التالية في إعدادات المشروع (**Environment Variables**):
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - *(اختياري لتنبيهات تلغرام)* `TELEGRAM_BOT_TOKEN` و`TELEGRAM_CHAT_ID`
+   - *(اختياري للبكسل الإعلاني)* `NEXT_PUBLIC_META_PIXEL_ID` و`NEXT_PUBLIC_TIKTOK_PIXEL_ID`
 5. بعد النشر، أضف رابط موقعك النهائي (`https://your-domain.vercel.app`) داخل **Supabase ← Authentication ← URL Configuration ← Site URL**.

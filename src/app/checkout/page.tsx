@@ -23,11 +23,13 @@ import { getWilayas, createOrder } from '@/lib/data-service';
 import { WilayaShipping, DeliveryType } from '@/types';
 import { checkoutSchema, CheckoutFormData } from '@/lib/validations';
 import { formatPrice } from '@/lib/pricing';
+import { trackInitiateCheckout, trackPurchase } from '@/lib/analytics';
 
 export default function CheckoutPage() {
   const router = useRouter();
-  const { items, getSubtotal, clearCart } = useCartStore();
+  const { items, getSubtotal, getItemCount, clearCart } = useCartStore();
   const subtotal = getSubtotal();
+  const totalItemsCount = getItemCount();
 
   const [wilayas, setWilayas] = useState<WilayaShipping[]>([]);
   const [isLoadingWilayas, setIsLoadingWilayas] = useState<boolean>(true);
@@ -38,6 +40,13 @@ export default function CheckoutPage() {
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (mounted && items.length > 0) {
+      trackInitiateCheckout(subtotal, totalItemsCount);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mounted]);
 
   const {
     register,
@@ -124,6 +133,44 @@ export default function CheckoutPage() {
         notes: formData.notes,
         items: orderItems,
       });
+
+      // تتبع التحويل للبكسل وإرسال إشعار تلغرام الفوري دون تعطيل الطلب
+      trackPurchase({
+        orderNumber: newOrder.order_number,
+        totalAmount,
+        itemIds: items.map((i) => i.product.id),
+        itemCount: totalItemsCount,
+      });
+
+      try {
+        await fetch('/api/notify-order', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          keepalive: true,
+          body: JSON.stringify({
+            order_number: newOrder.order_number,
+            customer_name: formData.customer_name,
+            customer_phone: formData.customer_phone,
+            wilaya_id: formData.wilaya_id,
+            wilaya_name: currentWilaya?.name_ar || newOrder.wilaya_name || '',
+            commune: formData.commune,
+            delivery_type: formData.delivery_type,
+            subtotal,
+            shipping_cost: shippingCost,
+            total_amount: totalAmount,
+            notes: formData.notes,
+            items: orderItems.map((i) => ({
+              product_name: i.product_name,
+              selected_color_name: i.selected_color_name,
+              quantity: i.quantity,
+              applied_unit_price: i.applied_unit_price,
+              line_total: i.line_total,
+            })),
+          }),
+        });
+      } catch {
+        // تجاهل خطأ الإشعار لعدم تعطيل تأكيد الطلب
+      }
 
       // إفراغ السلة والتوجيه لصفحة النجاح
       clearCart();

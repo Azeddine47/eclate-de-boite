@@ -16,6 +16,7 @@ import {
 import { getProductById, getCategories, getProducts } from '@/lib/data-service';
 import { Product, ProductColor, Category } from '@/types';
 import { calculateUnitPrice, getActiveTierInfo, formatPrice } from '@/lib/pricing';
+import { trackViewContent, trackAddToCart } from '@/lib/analytics';
 import { useCartStore } from '@/store/useCartStore';
 import PriceTierTable from '@/components/products/PriceTierTable';
 import ColorSelector from '@/components/products/ColorSelector';
@@ -55,6 +56,12 @@ export default function ProductDetailPage() {
             const firstAvailable = prod.colors.find((c) => c.is_available !== false) || prod.colors[0];
             setSelectedColor(firstAvailable);
           }
+
+          trackViewContent({
+            id: prod.id,
+            name: prod.name,
+            price: prod.base_price,
+          });
 
           if (prod.category_id) {
             const sameCatProds = await getProducts(prod.category_id);
@@ -117,6 +124,12 @@ export default function ProductDetailPage() {
   const handleAddToCart = () => {
     if (isOutOfStock) return;
     addItem(product, activeColor, quantity);
+    trackAddToCart({
+      id: product.id,
+      name: product.name,
+      quantity,
+      price: tierInfo.appliedPrice,
+    });
     setIsAddedSuccess(true);
     setTimeout(() => {
       setIsAddedSuccess(false);
@@ -126,6 +139,12 @@ export default function ProductDetailPage() {
   const handleBuyNow = () => {
     if (isOutOfStock) return;
     addItem(product, activeColor, quantity);
+    trackAddToCart({
+      id: product.id,
+      name: product.name,
+      quantity,
+      price: tierInfo.appliedPrice,
+    });
     router.push('/checkout');
   };
 

@@ -3,6 +3,7 @@ import './globals.css';
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import CartDrawer from '@/components/cart/CartDrawer';
+import TrackingPixels from '@/components/analytics/TrackingPixels';
 
 export const metadata: Metadata = {
   metadataBase: new URL(
@@ -47,6 +48,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col font-arabic bg-[#FAF8F5]">
+        <TrackingPixels />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
