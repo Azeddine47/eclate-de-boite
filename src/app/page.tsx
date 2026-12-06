@@ -98,7 +98,7 @@ function HomeContent() {
                   className="px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 text-white font-semibold text-sm backdrop-blur-sm border border-white/20 transition-all flex items-center gap-2"
                 >
                   <PhoneCall className="w-4 h-4 text-brand-gold" />
-                  <span>طلبيات الجملة والمشاريع</span>
+                  <span>تواصل معنا</span>
                 </a>
               </div>
 
@@ -110,7 +110,7 @@ function HomeContent() {
                 </div>
                 <div>
                   <div className="text-xl sm:text-2xl font-black text-brand-gold">100%</div>
-                  <div className="text-[11px] text-stone-400">مخمل وجلد أصلي</div>
+                  <div className="text-[11px] text-stone-400">نوعية رفيعة</div>
                 </div>
                 <div>
                   <div className="text-xl sm:text-2xl font-black text-brand-gold">COD</div>
