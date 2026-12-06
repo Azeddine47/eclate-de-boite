@@ -71,8 +71,8 @@ export default function Footer() {
             <p className="text-sm text-stone-400 leading-relaxed max-w-md">
               المتجر المتخصص في توريد علب المجوهرات المخصصة والمطبوعة، حوامل العرض الفاخرة، صواني الخواتم، وحافظات الساعات والأساور لصاغة الذهب والمجوهرات ومصممي الإكسسوارات بأسعار التجزئة والجملة.
             </p>
-            <div className="flex items-center gap-2 text-xs text-brand-gold">
-              <PhoneCall className="w-4 h-4" />
+            <div className="flex flex-wrap items-center gap-2 text-xs text-brand-gold">
+              <PhoneCall className="w-4 h-4 shrink-0" />
               <span>خدمة الزبائن والطلبيات المخصصة: <a href="tel:0658232416" className="font-mono font-bold hover:underline" dir="ltr">0658 23 24 16</a></span>
             </div>
           </div>

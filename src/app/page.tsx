@@ -66,10 +66,10 @@ function HomeContent() {
         <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             
             {/* Hero Text */}
-            <div className="lg:col-span-7 space-y-6 text-center lg:text-right">
+            <div className="lg:col-span-7 min-w-0 space-y-6 text-center lg:text-right">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-gold/20 border border-brand-gold/40 text-brand-gold-soft text-xs font-semibold">
                 <Sparkles className="w-3.5 h-3.5 text-brand-gold" />
                 <span>أفضل مزود لعلب ومستلزمات محلات المجوهرات بالجزائر • Éclat de Boîte</span>
@@ -120,7 +120,7 @@ function HomeContent() {
             </div>
 
             {/* Hero Image Showcase */}
-            <div className="lg:col-span-5 relative">
+            <div className="lg:col-span-5 min-w-0 relative">
               <div className="relative mx-auto max-w-md lg:max-w-none">
                 <div className="rounded-3xl overflow-hidden border-2 border-brand-gold/40 shadow-2xl relative aspect-[4/5] bg-stone-900 group">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -130,7 +130,7 @@ function HomeContent() {
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
-                  <div className="absolute bottom-0 inset-x-0 p-6 pt-12 text-white">
+                  <div className="absolute bottom-0 inset-x-0 p-5 sm:p-6 pt-12 text-white">
                     <span className="text-xs uppercase tracking-wider text-brand-gold font-bold flex items-center gap-1.5 mb-1">
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>Éclat de Boîte • إشراقة العلب</span>
@@ -142,13 +142,13 @@ function HomeContent() {
                 </div>
 
                 {/* Floating Wholesale Discount Badge */}
-                <div className="absolute -top-4 -left-4 z-20 bg-white text-stone-900 py-3 px-4 rounded-2xl shadow-luxury border border-brand-gold/40 flex items-center gap-3">
-                  <div className="p-2.5 rounded-xl bg-brand-emerald text-brand-gold shrink-0">
-                    <Layers className="w-5 h-5" />
+                <div className="absolute top-3 left-3 sm:-top-4 sm:-left-4 z-20 bg-white/95 backdrop-blur-sm text-stone-900 py-2.5 px-3.5 sm:py-3 sm:px-4 rounded-2xl shadow-luxury border border-brand-gold/40 flex items-center gap-2.5 sm:gap-3 max-w-[calc(100%-1.5rem)]">
+                  <div className="p-2 sm:p-2.5 rounded-xl bg-brand-emerald text-brand-gold shrink-0">
+                    <Layers className="w-4 h-4 sm:w-5 sm:h-5" />
                   </div>
-                  <div>
-                    <div className="text-xs font-black text-stone-900">أسعار الجملة للكميات</div>
-                    <div className="text-[11px] text-stone-500 font-medium">تخفيضات آلية تبدأ من 10 قطع</div>
+                  <div className="min-w-0">
+                    <div className="text-xs font-black text-stone-900 truncate">أسعار الجملة للكميات</div>
+                    <div className="text-[11px] text-stone-500 font-medium truncate">تخفيضات آلية تبدأ من 10 قطع</div>
                   </div>
                 </div>
               </div>
@@ -217,7 +217,7 @@ function HomeContent() {
           </div>
 
           {/* Category Filter Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
+          <div className="flex items-center gap-2 w-full md:w-auto max-w-full min-w-0 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
             <button
               onClick={() => setSelectedCategory('all')}
               className={`px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all ${

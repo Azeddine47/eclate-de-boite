@@ -36,21 +36,21 @@ export default function Navbar() {
         <span>توصيل سريع متوفر لجميع الولايات الـ 58 | الدفع عند الاستلام مع ضمان الجودة</span>
       </div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20 gap-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16 sm:h-20 gap-2 sm:gap-4">
           
           {/* Mobile menu trigger */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100 transition-colors"
+            className="md:hidden p-2 rounded-lg text-stone-700 hover:bg-stone-100 transition-colors shrink-0"
             aria-label="القائمة"
           >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            {isMobileMenuOpen ? <X className="w-5 h-5 sm:w-6 sm:h-6" /> : <Menu className="w-5 h-5 sm:w-6 sm:h-6" />}
           </button>
 
           {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-3 group shrink-0">
-            <div className="w-12 h-12 min-w-[48px] min-h-[48px] max-w-[48px] max-h-[48px] rounded-full overflow-hidden bg-black border-2 border-brand-gold/60 shadow-md transition-transform group-hover:scale-105 shrink-0 flex items-center justify-center">
+          <Link href="/" className="flex items-center gap-2 sm:gap-3 group min-w-0 flex-1 md:flex-initial">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden bg-black border-2 border-brand-gold/60 shadow-md transition-transform group-hover:scale-105 shrink-0 flex items-center justify-center">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/images/logo.jpg"
@@ -58,15 +58,15 @@ export default function Navbar() {
                 width={48}
                 height={48}
                 className="w-full h-full object-cover rounded-full"
-                style={{ width: '48px', height: '48px', objectFit: 'cover' }}
                 loading="eager"
               />
             </div>
-            <div className="flex flex-col">
-              <span className="font-extrabold text-lg sm:text-xl text-stone-900 tracking-tight flex items-center gap-1.5">
-                Éclat de Boîte <span className="text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-gold/15 text-brand-gold-dark">إشراقة العلب</span>
+            <div className="flex flex-col min-w-0">
+              <span className="font-extrabold text-base sm:text-xl text-stone-900 tracking-tight flex items-center gap-1.5 flex-wrap">
+                <span className="truncate">Éclat de Boîte</span>
+                <span className="hidden sm:inline-block text-[11px] font-semibold px-2 py-0.5 rounded bg-brand-gold/15 text-brand-gold-dark whitespace-nowrap">إشراقة العلب</span>
               </span>
-              <span className="text-[10px] text-stone-500 font-medium">مستلزمات تعليب وعرض المجوهرات الفاخرة</span>
+              <span className="text-[10px] text-stone-500 font-medium truncate">مستلزمات تعليب وعرض المجوهرات الفاخرة</span>
             </div>
           </Link>
 

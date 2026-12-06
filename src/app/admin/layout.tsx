@@ -159,8 +159,8 @@ export default function AdminLayout({
     <div className="min-h-screen bg-stone-100 flex flex-col md:flex-row text-stone-800">
       
       {/* Mobile Top Header for Admin */}
-      <div className="md:hidden bg-stone-900 text-white p-4 flex items-center justify-between border-b border-stone-800 sticky top-0 z-30">
-        <div className="flex items-center gap-2.5 shrink-0">
+      <div className="md:hidden bg-stone-900 text-white p-3.5 sm:p-4 flex items-center justify-between gap-2 border-b border-stone-800 sticky top-0 z-30">
+        <div className="flex items-center gap-2.5 min-w-0 flex-1">
           <div className="w-8 h-8 min-w-[32px] min-h-[32px] max-w-[32px] max-h-[32px] rounded-full overflow-hidden border border-brand-gold/60 shrink-0 flex items-center justify-center bg-black">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -172,11 +172,11 @@ export default function AdminLayout({
               style={{ width: '32px', height: '32px', objectFit: 'cover' }}
             />
           </div>
-          <span className="font-bold text-sm">لوحة تحكم Éclat de Boîte</span>
+          <span className="font-bold text-sm truncate">لوحة تحكم Éclat de Boîte</span>
         </div>
         <button
           onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-          className="p-2 rounded-lg bg-stone-800 text-stone-300 hover:text-white"
+          className="p-2 rounded-lg bg-stone-800 text-stone-300 hover:text-white shrink-0"
         >
           {isSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
@@ -272,7 +272,7 @@ export default function AdminLayout({
       )}
 
       {/* Main Admin Content Container */}
-      <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl overflow-x-hidden">
+      <main className="flex-1 w-full min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl overflow-x-hidden">
         {children}
       </main>
 

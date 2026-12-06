@@ -68,7 +68,7 @@ export default function CartPage() {
         <div className="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Items list */}
-          <div className="lg:col-span-8 space-y-4">
+          <div className="lg:col-span-8 min-w-0 space-y-4">
             {items.map((item) => {
               const isWholesaleApplied = item.appliedUnitPrice < item.product.base_price;
               return (
@@ -166,7 +166,7 @@ export default function CartPage() {
           </div>
 
           {/* Order Summary box */}
-          <div className="lg:col-span-4 bg-white p-6 rounded-2xl border border-stone-200 shadow-card space-y-5 sticky top-28">
+          <div className="lg:col-span-4 min-w-0 bg-white p-6 rounded-2xl border border-stone-200 shadow-card space-y-5 sticky top-28">
             <h3 className="text-base font-bold text-stone-900 pb-3 border-b border-stone-100">
               ملخص الفاتورة
             </h3>

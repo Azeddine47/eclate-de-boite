@@ -236,7 +236,7 @@ export default function CheckoutPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Checkout Form (Right side in RTL) */}
-          <div className="lg:col-span-7 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/90 shadow-card space-y-6">
+          <div className="lg:col-span-7 min-w-0 bg-white p-5 sm:p-8 rounded-3xl border border-stone-200/90 shadow-card space-y-6">
             <h2 className="text-base font-bold text-stone-900 border-b border-stone-100 pb-3 flex items-center gap-2">
               <User className="w-4 h-4 text-brand-gold" />
               <span>معلومات المستلم والعنوان</span>
@@ -430,7 +430,7 @@ export default function CheckoutPage() {
           </div>
 
           {/* Order Summary & Submit (Left side in RTL) */}
-          <div className="lg:col-span-5 bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/90 shadow-card space-y-6 sticky top-28">
+          <div className="lg:col-span-5 min-w-0 bg-white p-5 sm:p-8 rounded-3xl border border-stone-200/90 shadow-card space-y-6 sticky top-28">
             <h2 className="text-base font-bold text-stone-900 border-b border-stone-100 pb-3 flex items-center justify-between">
               <span className="flex items-center gap-2">
                 <ShoppingBag className="w-4 h-4 text-brand-gold" />

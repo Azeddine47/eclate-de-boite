@@ -173,7 +173,7 @@ export default function ProductDetailPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
         
         {/* Left Column (RTL: right side) - Image Gallery */}
-        <div className="lg:col-span-6 space-y-4">
+        <div className="lg:col-span-6 min-w-0 space-y-4">
           <div className="relative aspect-square rounded-3xl overflow-hidden border border-stone-200 bg-white shadow-card">
             {/* Main Image linked to Selected Color */}
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -235,7 +235,7 @@ export default function ProductDetailPage() {
         </div>
 
         {/* Right Column (RTL: left side) - Product Info & Actions */}
-        <div className="lg:col-span-6 space-y-6">
+        <div className="lg:col-span-6 min-w-0 space-y-6">
           <div>
             <span className="text-xs font-bold text-brand-gold-dark tracking-wide uppercase">
               مستلزمات مجوهرات فاخرة
@@ -245,7 +245,7 @@ export default function ProductDetailPage() {
             </h1>
             
             {/* Price Preview */}
-            <div className="mt-4 flex items-baseline gap-3">
+            <div className="mt-4 flex flex-wrap items-baseline gap-2 sm:gap-3">
               <span className="text-3xl font-black text-stone-900">
                 {formatPrice(tierInfo.appliedPrice)}
               </span>
